@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Books & Resources – RecipeHouse</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">🍲 RecipeHouse</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">🌙</button>
+      <button id="logoutBtn" class="logout-btn" title="Logout">Logout</button>
+    </div>
+  </nav>
+</header>
+
+<section class="page">
+  <h2>Books & Resources</h2>
+  <p>Explore our curated collection of Nigerian cuisine books and cooking resources.</p>
+
+  <h3>📚 Recommended Cookbooks</h3>
+  <ul>
+    <li><strong>Nigerian Cuisine Cookbook:</strong> A comprehensive guide to traditional Nigerian dishes with step-by-step instructions</li>
+    <li><strong>Healthy African Recipes:</strong> Modern interpretations of classic African dishes with nutritional analysis</li>
+    <li><strong>Traditional West African Cooking:</strong> Authentic recipes from Nigeria, Ghana, and Ivory Coast</li>
+    <li><strong>The Essential Nigerian Kitchen:</strong> Everything you need to know about Nigerian ingredients and cooking techniques</li>
+    <li><strong>From Farm to Table:</strong> Sustainable Nigerian cooking using local ingredients</li>
+  </ul>
+
+  <h3>📖 Online Resources</h3>
+  <ul>
+    <li><strong>Nigerian Culinary Institute:</strong> Professional cooking courses and certifications</li>
+    <li><strong>Traditional Food Archive:</strong> Historical recipes and cultural food documentation</li>
+    <li><strong>Nutrition Database:</strong> Complete nutritional information for Nigerian ingredients</li>
+    <li><strong>Recipe Video Tutorials:</strong> Step-by-step video guides for preparation</li>
+  </ul>
+
+  <h3>🎓 Learning Tips</h3>
+  <ul>
+    <li>Start with basic dishes like Jollof Rice or Moi-Moi before moving to complex recipes</li>
+    <li>Invest in quality traditional cooking tools (mortar and pestle, clay pots)</li>
+    <li>Learn about regional variations - each part of Nigeria has unique dishes</li>
+    <li>Join online Nigerian cooking communities for tips and recipe exchanges</li>
+    <li>Practice traditional spice blending techniques for authentic flavors</li>
+  </ul>
+
+  <h3>📝 Featured Guides</h3>
+  <ul>
+    <li><strong>Spices & Seasonings Guide:</strong> Master the flavors that define Nigerian cuisine</li>
+    <li><strong>Ingredient Substitutions:</strong> Find local alternatives when ingredients are hard to find</li>
+    <li><strong>Meal Planning:</strong> Create balanced Nigerian meals with nutritional guidance</li>
+    <li><strong>Cooking Methods:</strong> Understand traditional vs. modern cooking techniques</li>
+  </ul>
+</section>
+
+<footer>
+  <p>&copy; 2026 RecipeHouse. All rights reserved. | Promoting Nigerian Cuisine</p>
+</footer>
+
+<script>
+  // Authentication check
+  function checkAuth() {
+    const currentUser = localStorage.getItem("currentUser");
+    if (!currentUser) {
+      window.location.href = "login.html";
+    }
+  }
+
+  // Theme management
+  const themeToggle = document.getElementById("themeToggle");
+  
+  function loadTheme() {
+    const theme = localStorage.getItem("theme") || "light";
+    if (theme === "dark") {
+      document.body.classList.add("dark-mode");
+      themeToggle.textContent = "☀️";
+    }
+  }
+
+  themeToggle.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+    const theme = document.body.classList.contains("dark-mode") ? "dark" : "light";
+    localStorage.setItem("theme", theme);
+    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  });
+
+  // Logout functionality
+  document.getElementById("logoutBtn").addEventListener("click", function() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+  });
+
+  // Load theme on page load
+  loadTheme();
+  
+  // Check authentication on page load
+  checkAuth();
+</script>
+
+</body>
+</html>

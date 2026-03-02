@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>About – RecipeHouse</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">🍲 RecipeHouse</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">🌙</button>
+      <button id="logoutBtn" class="logout-btn" title="Logout">Logout</button>
+    </div>
+  </nav>
+</header>
+
+<section class="page">
+  <h2>About RecipeHouse</h2>
+  <p>RecipeHouse is a dedicated platform celebrating the rich culinary heritage of Nigeria. We believe in preserving and promoting traditional Nigerian dishes while highlighting their nutritional benefits for modern living.</p>
+
+  <h3>Our Mission</h3>
+  <p>To make authentic Nigerian recipes accessible to everyone, combining traditional cooking methods with modern nutritional science. We showcase the diversity of Nigerian cuisine across different regions and provide detailed nutritional information for health-conscious cooking.</p>
+
+  <h3>What We Offer</h3>
+  <ul>
+    <li><strong>Recipe Collections:</strong> Explore authentic Nigerian dishes from West, East, North, and South regions</li>
+    <li><strong>Nutritional Information:</strong> Detailed calorie counts and nutrition facts for each dish</li>
+    <li><strong>AI-Powered Chatbot:</strong> Get instant answers about Nigerian recipes and ingredients</li>
+    <li><strong>Resource Library:</strong> Browse curated books and cooking guides</li>
+    <li><strong>Easy Navigation:</strong> Filter and sort recipes by region or nutritional value</li>
+  </ul>
+
+  <h3>Our Team</h3>
+  <p>RecipeHouse was founded by passionate food enthusiasts and nutrition experts dedicated to celebrating African cuisine on the global stage. We're committed to supporting local ingredients and sustainable cooking practices.</p>
+
+  <h3>Why Choose RecipeHouse?</h3>
+  <ul>
+    <li>✓ Authentic traditional recipes</li>
+    <li>✓ Complete nutritional data</li>
+    <li>✓ User-friendly interface</li>
+    <li>✓ Regional diversity</li>
+    <li>✓ Free access to all recipes</li>
+  </ul>
+</section>
+
+<footer>
+  <p>&copy; 2026 RecipeHouse. All rights reserved. | Promoting Nigerian Cuisine</p>
+</footer>
+
+<script>
+  // Authentication check
+  function checkAuth() {
+    const currentUser = localStorage.getItem("currentUser");
+    if (!currentUser) {
+      window.location.href = "login.html";
+    }
+  }
+
+  // Theme management
+  const themeToggle = document.getElementById("themeToggle");
+  
+  function loadTheme() {
+    const theme = localStorage.getItem("theme") || "light";
+    if (theme === "dark") {
+      document.body.classList.add("dark-mode");
+      themeToggle.textContent = "☀️";
+    }
+  }
+
+  themeToggle.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+    const theme = document.body.classList.contains("dark-mode") ? "dark" : "light";
+    localStorage.setItem("theme", theme);
+    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  });
+
+  // Logout functionality
+  document.getElementById("logoutBtn").addEventListener("click", function() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+  });
+
+  // Load theme on page load
+  loadTheme();
+  
+  // Check authentication on page load
+  checkAuth();
+</script>
+
+</body>
+</html>

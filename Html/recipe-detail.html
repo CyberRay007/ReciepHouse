@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Recipe Details – RecipeHouse</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .recipe-detail {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .recipe-header {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .recipe-image {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .recipe-image img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      object-fit: cover;
+    }
+
+    .recipe-overview {
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .recipe-overview h1 {
+      color: #0f766e;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .recipe-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .meta-label {
+      color: #0f766e;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      color: #666;
+    }
+
+    .recipe-description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+
+    .nutrition-box {
+      background: #e0f2f1;
+      padding: 1.2rem;
+      border-left: 4px solid #0f766e;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .nutrition-box h3 {
+      color: #0f766e;
+      margin-bottom: 0.5rem;
+    }
+
+    .nutrition-box p {
+      color: #333;
+      margin: 0;
+    }
+
+    .recipe-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .recipe-section h2 {
+      color: #0f766e;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 3px solid #14919b;
+      padding-bottom: 0.8rem;
+    }
+
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ingredient-item {
+      background: #f9f9f9;
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 3px solid #14919b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ingredient-item::before {
+      content: "✓";
+      color: #0f766e;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .steps-list {
+      counter-reset: step-counter;
+      list-style: none;
+    }
+
+    .steps-list li {
+      counter-increment: step-counter;
+      margin-bottom: 1.5rem;
+      padding-left: 3rem;
+      position: relative;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    .steps-list li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: linear-gradient(135deg, #0f766e 0%, #14919b 100%);
+      color: white;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-bottom: 2rem;
+      padding: 0.8rem 1.5rem;
+      background: #14919b;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .back-button:hover {
+      background: #0f766e;
+      transform: translateX(-5px);
+    }
+
+    @media (max-width: 768px) {
+      .recipe-detail {
+        padding: 1rem;
+      }
+
+      .recipe-header {
+        gap: 1rem;
+      }
+
+      .recipe-overview h1 {
+        font-size: 1.8rem;
+      }
+
+      .recipe-section h2 {
+        font-size: 1.4rem;
+      }
+
+      .ingredients-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .recipe-meta {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">🍲 RecipeHouse</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">🌙</button>
+      <button id="logoutBtn" class="logout-btn" title="Logout">Logout</button>
+    </div>
+  </nav>
+</header>
+
+<div class="recipe-detail">
+  <a href="index.html" class="back-button">← Back to Recipes</a>
+
+  <div class="recipe-header">
+    <div class="recipe-image">
+      <img id="recipeImage" src="" alt="Recipe">
+    </div>
+    <div class="recipe-overview">
+      <h1 id="recipeName"></h1>
+      <div class="recipe-meta">
+        <div class="meta-item">
+          <span class="meta-label">Region:</span>
+          <span class="meta-value" id="recipeRegion"></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Calories:</span>
+          <span class="meta-value" id="recipeCalories"></span>
+        </div>
+      </div>
+      <p class="recipe-description" id="recipeDescription"></p>
+      <div class="nutrition-box">
+        <h3>Nutritional Benefits</h3>
+        <p id="recipeNutrition"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="recipe-section">
+    <h2>Ingredients</h2>
+    <div class="ingredients-grid" id="ingredientsList"></div>
+  </div>
+
+  <div class="recipe-section">
+    <h2>Preparation Steps</h2>
+    <ol class="steps-list" id="stepsList"></ol>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 RecipeHouse. All rights reserved. | Promoting Nigerian Cuisine</p>
+</footer>
+
+<script src="../js/data.js"></script>
+<script>
+  // Get recipe name from URL parameter
+  const params = new URLSearchParams(window.location.search);
+  const recipeName = params.get('recipe');
+
+  // Find the recipe in the data
+  const recipe = recipes.find(r => r.name === decodeURIComponent(recipeName));
+
+  if (recipe) {
+    // Populate the page with recipe data
+    document.getElementById('recipeName').textContent = recipe.name;
+    document.getElementById('recipeImage').src = recipe.img;
+    document.getElementById('recipeImage').alt = recipe.name;
+    document.getElementById('recipeRegion').textContent = recipe.region;
+    document.getElementById('recipeCalories').textContent = recipe.cal + ' cal';
+    document.getElementById('recipeDescription').textContent = recipe.description;
+    document.getElementById('recipeNutrition').textContent = recipe.nutrition;
+
+    // Populate ingredients
+    const ingredientsList = document.getElementById('ingredientsList');
+    recipe.ingredients.forEach(ingredient => {
+      const div = document.createElement('div');
+      div.className = 'ingredient-item';
+      div.textContent = ingredient;
+      ingredientsList.appendChild(div);
+    });
+
+    // Populate steps
+    const stepsList = document.getElementById('stepsList');
+    recipe.steps.forEach(step => {
+      const li = document.createElement('li');
+      li.textContent = step;
+      stepsList.appendChild(li);
+    });
+
+    // Update page title
+    document.title = recipe.name + ' – RecipeHouse';
+  } else {
+    // If recipe not found, redirect to home
+    window.location.href = 'index.html';
+  }
+
+  // Authentication check
+  function checkAuth() {
+    const currentUser = localStorage.getItem("currentUser");
+    if (!currentUser) {
+      window.location.href = "login.html";
+    }
+  }
+
+  // Theme management
+  const themeToggle = document.getElementById("themeToggle");
+  
+  function loadTheme() {
+    const theme = localStorage.getItem("theme") || "light";
+    if (theme === "dark") {
+      document.body.classList.add("dark-mode");
+      themeToggle.textContent = "☀️";
+    }
+  }
+
+  themeToggle.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+    const theme = document.body.classList.contains("dark-mode") ? "dark" : "light";
+    localStorage.setItem("theme", theme);
+    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  });
+
+  // Logout functionality
+  document.getElementById("logoutBtn").addEventListener("click", function() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+  });
+
+  // Load theme on page load
+  loadTheme();
+  
+  // Check authentication on page load
+  checkAuth();
+</script>
+
+</body>
+</html>

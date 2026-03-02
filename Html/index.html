@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>RecipeHouse – Nigerian Dishes</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">🍲 RecipeHouse</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">🌙</button>
+      <button id="logoutBtn" class="logout-btn" title="Logout">Logout</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <h1>Nigerian Dishes</h1>
+    <p>Discover authentic Nigerian recipes with nutritional information</p>
+  </div>
+</section>
+
+<section class="controls">
+  <input id="search" placeholder="🔍 Search recipes...">
+  <select id="region">
+    <option value="">All Regions</option>
+    <option value="West">West</option>
+    <option value="East">East</option>
+    <option value="North">North</option>
+    <option value="South">South</option>
+  </select>
+  <select id="sort">
+    <option value="name">Sort by Name</option>
+    <option value="cal">Sort by Calories</option>
+  </select>
+</section>
+
+<section id="recipe-container" class="grid"></section>
+
+<footer>
+  <p>&copy; 2026 RecipeHouse. All rights reserved. | Promoting Nigerian Cuisine</p>
+</footer>
+
+<!-- Cookie Consent -->
+<div id="consent" class="consent">
+  <span>🍪 This website uses cookies for functionality and user experience.</span>
+  <button onclick="acceptCookies()">Accept</button>
+</div>
+
+<!-- Chatbot -->
+<div class="chat">
+  <div id="chatToggle" class="chat-toggle">🤖</div>
+  <div class="chat-content">
+    <header>
+      <div>RecipeBot</div>
+      <button class="chat-close" id="chatClose">✕</button>
+    </header>
+    <div class="messages" id="messages"></div>
+    <input id="chatInput" placeholder="Ask about recipes...">
+  </div>
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/chatbot.js"></script>
+<script src="../js/consent.js"></script>
+<script>
+  // Authentication check
+  function checkAuth() {
+    const currentUser = localStorage.getItem("currentUser");
+    if (!currentUser) {
+      window.location.href = "login.html";
+    }
+  }
+
+  // Theme management
+  const themeToggle = document.getElementById("themeToggle");
+  
+  function loadTheme() {
+    const theme = localStorage.getItem("theme") || "light";
+    if (theme === "dark") {
+      document.body.classList.add("dark-mode");
+      themeToggle.textContent = "☀️";
+    }
+  }
+
+  themeToggle.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+    const theme = document.body.classList.contains("dark-mode") ? "dark" : "light";
+    localStorage.setItem("theme", theme);
+    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  });
+
+  // Logout functionality
+  document.getElementById("logoutBtn").addEventListener("click", function() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+  });
+
+  // Load theme on page load
+  loadTheme();
+  
+  // Check authentication on page load
+  checkAuth();
+</script>
+
+</body>
+</html>

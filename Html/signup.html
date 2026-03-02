@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecipeHouse - Sign Up</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .auth-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 70px);
+      padding: 2rem;
+      background: linear-gradient(135deg, #f8fafc 0%, #e0f2f1 100%);
+    }
+
+    .auth-card {
+      background: white;
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .auth-card h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #0f766e;
+      font-size: 2rem;
+    }
+
+    .auth-card p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #0f766e;
+      background: #f0f8f7;
+    }
+
+    .form-group input::placeholder {
+      color: #999;
+    }
+
+    .btn-auth {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, #0f766e 0%, #14919b 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 1rem;
+    }
+
+    .btn-auth:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(15, 118, 110, 0.3);
+    }
+
+    .btn-auth:active {
+      transform: translateY(0);
+    }
+
+    .auth-link {
+      text-align: center;
+      color: #666;
+    }
+
+    .auth-link a {
+      color: #0f766e;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .auth-link a:hover {
+      color: #14919b;
+    }
+
+    .error-message {
+      background: #ffebee;
+      color: #c62828;
+      padding: 0.8rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      display: none;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .success-message {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 0.8rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      display: none;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .password-requirements {
+      background: #f5f5f5;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .password-requirements ul {
+      margin: 0;
+      padding-left: 1.5rem;
+    }
+
+    .password-requirements li.met {
+      color: #2e7d32;
+    }
+
+    .password-requirements li.met::before {
+      content: "✓ ";
+      font-weight: bold;
+      color: #4caf50;
+    }
+
+    .password-requirements li.unmet::before {
+      content: "✗ ";
+      font-weight: bold;
+      color: #f44336;
+    }
+
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrapper input {
+      flex: 1;
+    }
+
+    .show-password-toggle {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: #0f766e;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.3s ease;
+    }
+
+    .show-password-toggle:hover {
+      color: #14919b;
+    }
+
+    body.dark-mode .auth-card {
+      background: #1e1e1e;
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .auth-card h1 {
+      color: #14919b;
+    }
+
+    body.dark-mode .auth-card p {
+      color: #b0b0b0;
+    }
+
+    body.dark-mode .form-group label {
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .form-group input {
+      background: #2e2e2e;
+      color: #e0e0e0;
+      border-color: #404040;
+    }
+
+    body.dark-mode .form-group input:focus {
+      background: #1a2a2a;
+      border-color: #14919b;
+    }
+
+    body.dark-mode .password-requirements {
+      background: #2e2e2e;
+      color: #b0b0b0;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="brand">🍲 RecipeHouse</div>
+    <div>
+      <button id="themeToggle" class="theme-toggle" title="Toggle dark mode">🌙</button>
+    </div>
+  </nav>
+</header>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h1>Sign Up</h1>
+    <p>Join RecipeHouse today</p>
+    
+    <div class="error-message" id="signupError"></div>
+    <div class="success-message" id="signupSuccess"></div>
+
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="signupName">Full Name</label>
+        <input type="text" id="signupName" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="signupEmail">Email Address</label>
+        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="signupPassword">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="signupPassword" placeholder="Create a strong password" required>
+          <button type="button" class="show-password-toggle" id="signupToggle">👁️</button>
+        </div>
+        <div class="password-requirements">
+          <strong>Password must contain:</strong>
+          <ul>
+            <li id="lengthCheck" class="unmet">At least 8 characters</li>
+            <li id="uppercaseCheck" class="unmet">At least one uppercase letter</li>
+            <li id="numberCheck" class="unmet">At least one number</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="signupConfirm">Confirm Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="signupConfirm" placeholder="Confirm your password" required>
+          <button type="button" class="show-password-toggle" id="confirmToggle">👁️</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-auth">Create Account</button>
+    </form>
+
+    <div class="auth-link">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Theme toggle
+  const themeToggle = document.getElementById("themeToggle");
+  
+  function loadTheme() {
+    const theme = localStorage.getItem("theme") || "light";
+    if (theme === "dark") {
+      document.body.classList.add("dark-mode");
+      themeToggle.textContent = "☀️";
+    }
+  }
+
+  themeToggle.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+    const theme = document.body.classList.contains("dark-mode") ? "dark" : "light";
+    localStorage.setItem("theme", theme);
+    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  });
+
+  loadTheme();
+
+  // Show/Hide password toggles
+  const signupToggle = document.getElementById("signupToggle");
+  const confirmToggle = document.getElementById("confirmToggle");
+  const signupPassword = document.getElementById("signupPassword");
+  const signupConfirm = document.getElementById("signupConfirm");
+
+  function setupPasswordToggle(toggle, input) {
+    toggle.addEventListener("click", function(e) {
+      e.preventDefault();
+      if (input.type === "password") {
+        input.type = "text";
+        toggle.textContent = "👁️‍🗨️";
+      } else {
+        input.type = "password";
+        toggle.textContent = "👁️";
+      }
+    });
+  }
+
+  setupPasswordToggle(signupToggle, signupPassword);
+  setupPasswordToggle(confirmToggle, signupConfirm);
+
+  // Real-time password strength checker
+  function updatePasswordCriteria() {
+    const password = signupPassword.value;
+    
+    // Check length
+    const lengthCheck = document.getElementById("lengthCheck");
+    if (password.length >= 8) {
+      lengthCheck.classList.remove("unmet");
+      lengthCheck.classList.add("met");
+    } else {
+      lengthCheck.classList.remove("met");
+      lengthCheck.classList.add("unmet");
+    }
+    
+    // Check uppercase
+    const uppercaseCheck = document.getElementById("uppercaseCheck");
+    if (/[A-Z]/.test(password)) {
+      uppercaseCheck.classList.remove("unmet");
+      uppercaseCheck.classList.add("met");
+    } else {
+      uppercaseCheck.classList.remove("met");
+      uppercaseCheck.classList.add("unmet");
+    }
+    
+    // Check number
+    const numberCheck = document.getElementById("numberCheck");
+    if (/[0-9]/.test(password)) {
+      numberCheck.classList.remove("unmet");
+      numberCheck.classList.add("met");
+    } else {
+      numberCheck.classList.remove("met");
+      numberCheck.classList.add("unmet");
+    }
+  }
+
+  // Listen for password input changes
+  signupPassword.addEventListener("input", updatePasswordCriteria);
+  document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById("signupName").value;
+    const email = document.getElementById("signupEmail").value;
+    const password = document.getElementById("signupPassword").value;
+    const confirm = document.getElementById("signupConfirm").value;
+    const errorEl = document.getElementById("signupError");
+    const successEl = document.getElementById("signupSuccess");
+    
+    // Validate password strength
+    const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+    if (!passwordRegex.test(password)) {
+      errorEl.textContent = "Password must be at least 8 characters with 1 uppercase letter and 1 number.";
+      errorEl.style.display = "block";
+      successEl.style.display = "none";
+      return;
+    }
+    
+    // Check if passwords match
+    if (password !== confirm) {
+      errorEl.textContent = "Passwords don't match. Please try again.";
+      errorEl.style.display = "block";
+      successEl.style.display = "none";
+      return;
+    }
+    
+    // Retrieve existing users
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    
+    // Check if user already exists
+    if (users.find(u => u.email === email)) {
+      errorEl.textContent = "Email already registered. Please use a different email or login.";
+      errorEl.style.display = "block";
+      successEl.style.display = "none";
+      return;
+    }
+    
+    // Create new user
+    const newUser = {
+      id: Date.now(),
+      name: name,
+      email: email,
+      password: password,
+      createdAt: new Date().toISOString()
+    };
+    
+    // Add user to localStorage
+    users.push(newUser);
+    localStorage.setItem("users", JSON.stringify(users));
+    
+    // Store current user
+    localStorage.setItem("currentUser", JSON.stringify(newUser));
+    
+    successEl.textContent = "Account created successfully! Redirecting...";
+    successEl.style.display = "block";
+    errorEl.style.display = "none";
+    
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 1500);
+  });
+</script>
+</body>
+</html>
